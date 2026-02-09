@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chá da Deusa — A verdade que ninguém te contou sobre seu desejo</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wine: #722F37;
+    --wine-deep: #5C1A1B;
+    --wine-light: #8B3A42;
+    --gold: #C9A96E;
+    --gold-light: #D4B87A;
+    --gold-pale: #E8D5A8;
+    --cream: #FDF8F0;
+    --cream-dark: #F5EDE0;
+    --dark: #1A1A1A;
+    --dark-soft: #2D2D2D;
+    --text-light: #F5F0EB;
+    --red: #DC2626;
+    --red-dark: #991B1B;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--dark-soft);
+    background: var(--cream);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+  }
+
+  /* ========== HERO ========== */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0A0A0A 0%, var(--dark) 30%, var(--wine-deep) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 24px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: 
+      radial-gradient(circle at 20% 80%, rgba(114, 47, 55, 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(201, 169, 110, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 50% 50%, rgba(220, 38, 38, 0.1) 0%, transparent 70%);
+    animation: pulseGlow 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes pulseGlow {
+    0% { transform: scale(1) rotate(0deg); opacity: 0.6; }
+    100% { transform: scale(1.1) rotate(5deg); opacity: 1; }
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.5' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  }
+
+  .floating-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .particle {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: var(--gold);
+    border-radius: 50%;
+    opacity: 0;
+    animation: floatParticle 15s infinite;
+  }
+
+  .particle:nth-child(1) { left: 10%; animation-delay: 0s; }
+  .particle:nth-child(2) { left: 20%; animation-delay: 2s; }
+  .particle:nth-child(3) { left: 30%; animation-delay: 4s; }
+  .particle:nth-child(4) { left: 40%; animation-delay: 6s; }
+  .particle:nth-child(5) { left: 50%; animation-delay: 1s; }
+  .particle:nth-child(6) { left: 60%; animation-delay: 3s; }
+  .particle:nth-child(7) { left: 70%; animation-delay: 5s; }
+  .particle:nth-child(8) { left: 80%; animation-delay: 7s; }
+  .particle:nth-child(9) { left: 90%; animation-delay: 2.5s; }
+
+  @keyframes floatParticle {
+    0% { bottom: 0; opacity: 0; transform: translateX(0); }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.2; }
+    100% { bottom: 100%; opacity: 0; transform: translateX(50px); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    max-width: 900px;
+  }
+
+  .hero-eyebrow {
+    display: inline-block;
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.15), rgba(114, 47, 55, 0.15));
+    border: 2px solid rgba(220, 38, 38, 0.3);
+    border-radius: 50px;
+    padding: 10px 24px;
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    font-weight: 700;
+    animation: fadeInDown 0.8s ease-out;
+    box-shadow: 0 0 30px rgba(220, 38, 38, 0.2);
+  }
+
+  .hero h1 {
+    font-size: clamp(2.2rem, 7vw, 5rem);
+    color: var(--text-light);
+    line-height: 1.1;
+    margin-bottom: 24px;
+    font-weight: 700;
+    animation: fadeInUp 0.8s ease-out 0.2s both;
+    text-shadow: 0 2px 40px rgba(0, 0, 0, 0.5);
+  }
+
+  .hero h1 .highlight {
+    color: var(--gold);
+    font-style: italic;
+    display: block;
+    font-weight: 800;
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-sub {
+    font-size: clamp(1.05rem, 2.5vw, 1.3rem);
+    color: rgba(245, 240, 235, 0.75);
+    line-height: 1.7;
+    margin-bottom: 40px;
+    font-weight: 400;
+    animation: fadeInUp 0.8s ease-out 0.4s both;
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .hero-sub strong {
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .cta-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+    color: white;
+    font-family: 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    padding: 22px 50px;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 8px 40px rgba(220, 38, 38, 0.5), 0 0 0 0 rgba(220, 38, 38, 0.7);
+    animation: fadeInUp 0.8s ease-out 0.6s both, pulse 2s ease-in-out 2s infinite;
+    position: relative;
+    overflow: hidden;
+  }
+
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 8px 40px rgba(220, 38, 38, 0.5), 0 0 0 0 rgba(220, 38, 38, 0.7); }
+    50% { box-shadow: 0 8px 40px rgba(220, 38, 38, 0.5), 0 0 0 20px rgba(220, 38, 38, 0); }
+  }
+
+  .cta-primary::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, transparent, rgba(255,255,255,0.2), transparent);
+    transform: translateX(-100%);
+    transition: transform 0.6s;
+  }
+
+  .cta-primary:hover::before {
+    transform: translateX(100%);
+  }
+
+  .cta-primary:hover {
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 50px rgba(220, 38, 38, 0.6);
+  }
+
+  .cta-arrow {
+    transition: transform 0.3s;
+  }
+
+  .cta-primary:hover .cta-arrow {
+    transform: translateX(5px);
+  }
+
+  .hero-proof {
+    margin-top: 48px;
+    padding-top: 36px;
+    border-top: 1px solid rgba(201, 169, 110, 0.15);
+    animation: fadeInUp 0.8s ease-out 0.8s both;
+  }
+
+  .proof-grid {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+
+  .proof-item {
+    text-align: center;
+  }
+
+  .proof-number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .proof-label {
+    font-size: 0.85rem;
+    color: rgba(245, 240, 235, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+  }
+
+  .proof-divider {
+    width: 1px;
+    height: 50px;
+    background: rgba(201, 169, 110, 0.2);
+  }
+
+  /* ========== PROBLEM AGITATION ========== */
+  .problem-section {
+    padding: 120px 24px;
+    background: var(--cream);
+    position: relative;
+  }
+
+  .problem-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold-pale), transparent);
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .section-eyebrow {
+    text-align: center;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--wine);
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: var(--dark);
+    line-height: 1.2;
+    margin-bottom: 24px;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  .section-title .highlight {
+    color: var(--wine);
+    font-style: italic;
+  }
+
+  .section-subtitle {
+    text-align: center;
+    font-size: 1.15rem;
+    color: #666;
+    line-height: 1.7;
+    margin-bottom: 64px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .problem-grid {
+    display: grid;
+    gap: 20px;
+    margin-bottom: 56px;
+  }
+
+  .problem-card {
+    background: white;
+    border-radius: 20px;
+    padding: 32px;
+    border: 2px solid rgba(114, 47, 55, 0.08);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .problem-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 4px;
+    height: 100%;
+    background: linear-gradient(180deg, var(--wine), var(--gold));
+    transform: scaleY(0);
+    transition: transform 0.4s;
+  }
+
+  .problem-card:hover::before {
+    transform: scaleY(1);
+  }
+
+  .problem-card:hover {
+    border-color: var(--wine-light);
+    transform: translateX(8px);
+    box-shadow: -8px 12px 40px rgba(114, 47, 55, 0.12);
+  }
+
+  .problem-card-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .problem-icon {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, rgba(114, 47, 55, 0.1), rgba(201, 169, 110, 0.1));
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: var(--wine);
+  }
+
+  .problem-text {
+    flex: 1;
+  }
+
+  .problem-text h3 {
+    font-size: 1.25rem;
+    color: var(--dark);
+    margin-bottom: 8px;
+    font-weight: 700;
+  }
+
+  .problem-text p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #666;
+  }
+
+  .problem-text strong {
+    color: var(--wine);
+    font-weight: 700;
+  }
+
+  .reality-box {
+    background: linear-gradient(135deg, var(--wine-deep) 0%, var(--dark) 100%);
+    border-radius: 24px;
+    padding: 48px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .reality-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(201, 169, 110, 0.1), transparent 70%);
+  }
+
+  .reality-box-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .reality-box p {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    font-style: italic;
+    line-height: 1.6;
+    color: var(--text-light);
+  }
+
+  .reality-box strong {
+    color: var(--gold);
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  /* ========== IMAGINE ========== */
+  .imagine-section {
+    padding: 120px 24px;
+    background: linear-gradient(180deg, var(--cream-dark) 0%, var(--cream) 100%);
+  }
+
+  .imagine-content {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .imagine-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    margin-bottom: 56px;
+  }
+
+  .imagine-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 28px 32px;
+    background: white;
+    border-radius: 20px;
+    border-left: 4px solid var(--gold);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+    transition: all 0.3s ease;
+  }
+
+  .imagine-item:hover {
+    transform: translateX(8px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+  }
+
+  .imagine-check {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 900;
+    font-size: 1.1rem;
+  }
+
+  .imagine-text {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--dark-soft);
+  }
+
+  .imagine-text strong {
+    color: var(--wine);
+    font-weight: 700;
+  }
+
+  .imagine-cta-box {
+    background: linear-gradient(135deg, var(--wine) 0%, var(--wine-deep) 100%);
+    border-radius: 24px;
+    padding: 48px 40px;
+    text-align: center;
+    box-shadow: 0 12px 50px rgba(114, 47, 55, 0.25);
+  }
+
+  .imagine-cta-box h3 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    color: var(--text-light);
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+
+  .imagine-cta-box p {
+    color: rgba(245, 240, 235, 0.8);
+    font-size: 1.05rem;
+    line-height: 1.7;
+    margin-bottom: 32px;
+  }
+
+  /* ========== SOLUTION ========== */
+  .solution-section {
+    padding: 120px 24px;
+    background: var(--cream);
+    position: relative;
+  }
+
+  .solution-hero {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 60px;
+    align-items: center;
+  }
+
+  .solution-image {
+    position: relative;
+  }
+
+  .solution-mockup {
+    width: 100%;
+    aspect-ratio: 1;
+    background: linear-gradient(145deg, var(--wine-deep), var(--wine), var(--wine-light));
+    border-radius: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(114, 47, 55, 0.3);
+  }
+
+  .solution-mockup::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(201, 169, 110, 0.2), transparent 60%);
+  }
+
+  .solution-mockup-text {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    color: var(--text-light);
+  }
+
+  .solution-mockup-text .icon {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    opacity: 0.9;
+  }
+
+  .solution-mockup-text h4 {
+    font-size: 2rem;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .solution-badge {
+    position: absolute;
+    top: -16px;
+    right: -16px;
+    background: linear-gradient(135deg, var(--red), var(--red-dark));
+    color: white;
+    font-weight: 900;
+    font-size: 0.75rem;
+    padding: 12px 20px;
+    border-radius: 50px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    box-shadow: 0 8px 30px rgba(220, 38, 38, 0.5);
+    z-index: 10;
+    animation: tada 1s ease-in-out 1s infinite;
+  }
+
+  @keyframes tada {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    10%, 20% { transform: scale(0.9) rotate(-3deg); }
+    30%, 50%, 70%, 90% { transform: scale(1.1) rotate(3deg); }
+    40%, 60%, 80% { transform: scale(1.1) rotate(-3deg); }
+  }
+
+  .solution-content h2 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    color: var(--dark);
+    margin-bottom: 12px;
+    font-weight: 700;
+  }
+
+  .solution-content h2 .highlight {
+    color: var(--wine);
+    font-style: italic;
+  }
+
+  .solution-tagline {
+    font-size: 1.2rem;
+    color: var(--wine-light);
+    font-style: italic;
+    margin-bottom: 24px;
+  }
+
+  .solution-description {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #666;
+    margin-bottom: 32px;
+  }
+
+  .solution-description strong {
+    color: var(--wine);
+    font-weight: 700;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+
+  .feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 20px;
+    background: rgba(114, 47, 55, 0.04);
+    border-radius: 12px;
+    border: 1px solid rgba(114, 47, 55, 0.08);
+  }
+
+  .feature-icon {
+    flex-shrink: 0;
+    width: 24px;
+    height: 24px;
+    background: var(--wine);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 900;
+  }
+
+  .feature-text {
+    font-size: 0.95rem;
+    color: var(--dark-soft);
+    font-weight: 600;
+  }
+
+  .price-box {
+    background: linear-gradient(135deg, #f8f8f8, white);
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 30px rgba(201, 169, 110, 0.15);
+  }
+
+  .price-strikethrough {
+    text-decoration: line-through;
+    color: #999;
+    font-size: 1.1rem;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .price-current {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: var(--wine-deep);
+    font-weight: 900;
+    line-height: 1;
+  }
+
+  .price-small {
+    font-size: 1.2rem;
+    color: #666;
+    font-weight: 400;
+  }
+
+  .price-note {
+    margin-top: 12px;
+    font-size: 0.9rem;
+    color: #777;
+  }
+
+  /* ========== TESTIMONIALS ========== */
+  .testimonials {
+    padding: 120px 24px;
+    background: linear-gradient(135deg, var(--dark) 0%, #1C0A0C 50%, var(--wine-deep) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .testimonials::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201, 169, 110, 0.08), transparent 60%);
+  }
+
+  .testimonials .container {
+    max-width: 1200px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px;
+  }
+
+  .testimonial-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(201, 169, 110, 0.15);
+    border-radius: 24px;
+    padding: 36px 32px;
+    transition: all 0.4s ease;
+  }
+
+  .testimonial-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(201, 169, 110, 0.3);
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  }
+
+  .testimonial-stars {
+    color: var(--gold);
+    font-size: 1.1rem;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+  }
+
+  .testimonial-text {
+    color: rgba(245, 240, 235, 0.85);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .testimonial-text strong {
+    color: var(--gold);
+    font-weight: 700;
+    font-style: normal;
+  }
+
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(201, 169, 110, 0.15);
+  }
+
+  .testimonial-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--wine), var(--gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 1rem;
+  }
+
+  .testimonial-info {
+    flex: 1;
+  }
+
+  .testimonial-name {
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 4px;
+  }
+
+  .testimonial-location {
+    color: rgba(245, 240, 235, 0.4);
+    font-size: 0.85rem;
+  }
+
+  /* ========== INGREDIENTS ========== */
+  .ingredients-section {
+    padding: 120px 24px;
+    background: var(--cream);
+  }
+
+  .ingredients-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .ingredient-card {
+    background: white;
+    border-radius: 24px;
+    padding: 40px 32px;
+    border: 2px solid rgba(114, 47, 55, 0.08);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    text-align: center;
+  }
+
+  .ingredient-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-8px);
+    box-shadow: 0 16px 50px rgba(114, 47, 55, 0.1);
+  }
+
+  .ingredient-number {
+    display: inline-block;
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, var(--wine), var(--wine-deep));
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    margin: 0 auto 20px;
+  }
+
+  .ingredient-card h3 {
+    font-size: 1.5rem;
+    color: var(--dark);
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+
+  .ingredient-card p {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: #666;
+  }
+
+  .ingredient-card strong {
+    color: var(--wine);
+    font-weight: 700;
+  }
+
+  /* ========== GUARANTEE ========== */
+  .guarantee-section {
+    padding: 100px 24px;
+    background: linear-gradient(180deg, var(--cream-dark), var(--cream));
+  }
+
+  .guarantee-box {
+    max-width: 900px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #1a5f3a, #145a32);
+    border-radius: 32px;
+    padding: 60px 48px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(26, 95, 58, 0.3);
+  }
+
+  .guarantee-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.1), transparent 60%);
+  }
+
+  .guarantee-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .guarantee-icon {
+    font-size: 5rem;
+    margin-bottom: 24px;
+    filter: drop-shadow(0 4px 20px rgba(255, 255, 255, 0.2));
+  }
+
+  .guarantee-box h2 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    color: white;
+    margin-bottom: 20px;
+    font-weight: 700;
+  }
+
+  .guarantee-box p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 16px;
+  }
+
+  .guarantee-box strong {
+    color: #7BC496;
+    font-weight: 700;
+  }
+
+  /* ========== URGENCY ========== */
+  .urgency-section {
+    padding: 100px 24px;
+    background: linear-gradient(135deg, #8B0000 0%, #6B0000 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .urgency-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(255, 0, 0, 0.2), transparent 70%);
+    animation: pulseRed 3s ease-in-out infinite;
+  }
+
+  @keyframes pulseRed {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+  }
+
+  .urgency-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .urgency-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    padding: 10px 24px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: white;
+    font-weight: 900;
+    margin-bottom: 24px;
+    animation: blink 1.5s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+
+  .urgency-content h2 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: white;
+    margin-bottom: 24px;
+    font-weight: 900;
+    text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .urgency-content > p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 40px;
+  }
+
+  .urgency-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .urgency-stat {
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    padding: 32px 24px;
+  }
+
+  .urgency-stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 3.5rem;
+    color: var(--gold);
+    font-weight: 900;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .urgency-stat-label {
+    font-size: 0.95rem;
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.4;
+    font-weight: 600;
+  }
+
+  /* ========== FAQ ========== */
+  .faq-section {
+    padding: 120px 24px;
+    background: var(--cream-dark);
+  }
+
+  .faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .faq-item {
+    background: white;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    border: 2px solid rgba(114, 47, 55, 0.08);
+    transition: all 0.3s ease;
+  }
+
+  .faq-item:hover {
+    border-color: rgba(114, 47, 55, 0.15);
+  }
+
+  .faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 28px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-family: 'Inter', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--dark-soft);
+    text-align: left;
+    transition: color 0.3s;
+  }
+
+  .faq-question:hover {
+    color: var(--wine);
+  }
+
+  .faq-icon {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    background: linear-gradient(135deg, var(--wine), var(--wine-deep));
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.2rem;
+    transition: transform 0.3s ease;
+    margin-left: 20px;
+  }
+
+  .faq-item.active .faq-icon {
+    transform: rotate(180deg);
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+  }
+
+  .faq-item.active .faq-answer {
+    max-height: 500px;
+  }
+
+  .faq-answer-inner {
+    padding: 0 32px 28px;
+    color: #666;
+    line-height: 1.8;
+    font-size: 1rem;
+  }
+
+  .faq-answer-inner strong {
+    color: var(--wine);
+    font-weight: 700;
+  }
+
+  /* ========== FINAL CTA ========== */
+  .final-cta {
+    padding: 120px 24px;
+    background: linear-gradient(135deg, var(--dark) 0%, var(--wine-deep) 100%);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 100%, rgba(220, 38, 38, 0.15), transparent 60%);
+  }
+
+  .final-cta-content {
+    max-width: 750px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .final-cta h2 {
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    color: var(--text-light);
+    margin-bottom: 24px;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+
+  .final-cta h2 .highlight {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .final-cta p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: rgba(245, 240, 235, 0.8);
+    margin-bottom: 48px;
+  }
+
+  .final-cta strong {
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .final-cta-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .guarantee-mini {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(26, 95, 58, 0.3);
+    border: 2px solid rgba(123, 196, 150, 0.4);
+    border-radius: 50px;
+    padding: 12px 24px;
+    color: #7BC496;
+    font-size: 0.9rem;
+    font-weight: 700;
+    margin-top: 20px;
+  }
+
+  /* ========== FOOTER ========== */
+  footer {
+    background: var(--dark);
+    padding: 48px 24px;
+    text-align: center;
+    border-top: 1px solid rgba(201, 169, 110, 0.1);
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    font-style: italic;
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+
+  footer p {
+    color: rgba(245, 240, 235, 0.3);
+    font-size: 0.85rem;
+    line-height: 2;
+  }
+
+  footer a {
+    color: rgba(245, 240, 235, 0.4);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+
+  footer a:hover {
+    color: var(--gold);
+  }
+
+  /* ========== FLOATING CTA ========== */
+  .floating-cta-bar {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    padding: 16px 20px;
+    background: linear-gradient(0deg, rgba(10, 10, 10, 0.98) 70%, transparent);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 -4px 30px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.5s ease-out;
+  }
+
+  @keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+
+  .floating-cta-bar .cta-primary {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 18px 40px;
+    font-size: 1rem;
+  }
+
+  /* ========== ANIMATIONS ========== */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-in {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+
+  .fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ========== RESPONSIVE ========== */
+  @media (max-width: 968px) {
+    .solution-hero {
+      grid-template-columns: 1fr;
+      gap: 48px;
+    }
+
+    .features-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .ingredients-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .testimonial-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .urgency-stats {
+      grid-template-columns: 1fr;
+    }
+
+    .proof-grid {
+      gap: 24px;
+    }
+
+    .floating-cta-bar {
+      display: block;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .cta-primary {
+      padding: 20px 36px;
+      font-size: 1rem;
+    }
+
+    .guarantee-box {
+      padding: 48px 28px;
+    }
+
+    .urgency-section {
+      padding: 80px 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating Particles -->
+<div class="floating-particles">
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+  <div class="particle"></div>
+</div>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      ATENÇÃO: Vagas limitadas
+    </div>
+    <h1>
+      Ele vai te trair.
+      <span class="highlight">Não porque não te ama.</span>
+      Mas porque você deixou outra dar o que você parou de dar.
+    </h1>
+    <p class="hero-sub">
+      Você sente. Ele sente. Aquele <strong>frio na barriga</strong> quando ele te toca sumiu. 
+      E cada dia que passa, ele se afasta mais. <strong>Isso tem solução.</strong> 
+      E você tem 24 horas pra decidir se vai salvar o que vocês construíram ou assistir tudo desmoronar.
+    </p>
+    <a href="#comprar" class="cta-primary">
+      Quero salvar meu relacionamento AGORA
+      <span class="cta-arrow">→</span>
+    </a>
+    <div class="hero-proof">
+      <div class="proof-grid">
+        <div class="proof-item">
+          <span class="proof-number">12.847</span>
+          <span class="proof-label">Mulheres resolvidas</span>
+        </div>
+        <div class="proof-divider"></div>
+        <div class="proof-item">
+          <span class="proof-number">89%</span>
+          <span class="proof-label">Resultados em 7 dias</span>
+        </div>
+        <div class="proof-divider"></div>
+        <div class="proof-item">
+          <span class="proof-number">R$ 19,90</span>
+          <span class="proof-label">Só hoje</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROBLEM AGITATION ========== -->
+<section class="problem-section">
+  <div class="container">
+    <div class="section-eyebrow fade-in">A verdade que ninguém te conta</div>
+    <h2 class="section-title fade-in">
+      Enquanto você finge que está tudo bem,<br>
+      <span class="highlight">ele tá pensando em desistir de você</span>
+    </h2>
+    <p class="section-subtitle fade-in">
+      Você acha que ele não percebe. Mas ele percebe cada rejeição. Cada desculpa. 
+      Cada vez que você vira pro lado e finge que tá dormindo.
+    </p>
+
+    <div class="problem-grid">
+      <div class="problem-card fade-in">
+        <div class="problem-card-content">
+          <div class="problem-icon">💔</div>
+          <div class="problem-text">
+            <h3>Ele já parou de tentar</h3>
+            <p>Lembra quando ele te abraçava por trás? Quando te buscava? Quando te olhava daquele jeito? <strong>Ele desistiu.</strong> E você nem percebeu quando aconteceu.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="problem-card fade-in">
+        <div class="problem-card-content">
+          <div class="problem-icon">👀</div>
+          <div class="problem-text">
+            <h3>Ele tá olhando pra outras</h3>
+            <p>Não é que ele não te ama mais. É que <strong>você não tá fazendo ele se sentir desejado.</strong> E tem mulher por aí fazendo isso por ele. Todos os dias.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="problem-card fade-in">
+        <div class="problem-card-content">
+          <div class="problem-icon">🚪</div>
+          <div class="problem-text">
+            <h3>Um pé já tá fora de casa</h3>
+            <p>Aquelas mensagens que ele demora pra responder. Aquele celular virado pra baixo. Aquela hora extra no trabalho. <strong>Você sabe que tem algo errado.</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="problem-card fade-in">
+        <div class="problem-card-content">
+          <div class="problem-icon">⏰</div>
+          <div class="problem-text">
+            <h3>O tempo tá acabando</h3>
+            <p>Todo dia que você adia essa decisão é um dia a menos de casamento. <strong>Não existe "depois".</strong> Ou você age agora ou vai ser tarde demais.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="problem-card fade-in">
+        <div class="problem-card-content">
+          <div class="problem-icon">😢</div>
+          <div class="problem-text">
+            <h3>Você se perdeu no caminho</h3>
+            <p>Aquela mulher confiante, que se sentia sexy, que tinha energia... <strong>Ela sumiu.</strong> E você nem sabe quando foi embora.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="problem-card fade-in">
+        <div class="problem-card-content">
+          <div class="problem-icon">🔥</div>
+          <div class="problem-text">
+            <h3>A culpa não é sua (mas é)</h3>
+            <p>Seu corpo mudou. Seus hormônios mudaram. <strong>Mas você não fez nada pra resolver.</strong> E agora tá pagando o preço.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reality-box fade-in">
+      <div class="reality-box-content">
+        <p>
+          Você pode fechar essa página e continuar fingindo que tá tudo bem.
+          Ou pode tomar a decisão que vai <strong>salvar seu casamento</strong> hoje.
+          Mas saiba: <strong>ele não vai esperar pra sempre.</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== IMAGINE ========== -->
+<section class="imagine-section">
+  <div class="container">
+    <div class="section-eyebrow fade-in">Imagine só</div>
+    <h2 class="section-title fade-in">
+      E se em <span class="highlight">7 dias</span> você acordasse<br>
+      se sentindo mulher de novo?
+    </h2>
+    <p class="section-subtitle fade-in">
+      Não é fantasia. É o que acontece quando você para de fingir que o problema não existe e resolve de verdade.
+    </p>
+
+    <div class="imagine-content">
+      <ul class="imagine-list">
+        <li class="imagine-item fade-in">
+          <div class="imagine-check">✓</div>
+          <div class="imagine-text">
+            Ele encosta em você e <strong>seu corpo responde</strong> do jeito que você achava que nunca mais ia responder
+          </div>
+        </li>
+        <li class="imagine-item fade-in">
+          <div class="imagine-check">✓</div>
+          <div class="imagine-text">
+            Você se olha no espelho e vê <strong>aquela mulher de volta</strong> — a que ele se apaixonou
+          </div>
+        </li>
+        <li class="imagine-item fade-in">
+          <div class="imagine-check">✓</div>
+          <div class="imagine-text">
+            Ele te pergunta <strong>"o que você fez?"</strong> porque percebeu a diferença — e você só sorri
+          </div>
+        </li>
+        <li class="imagine-item fade-in">
+          <div class="imagine-check">✓</div>
+          <div class="imagine-text">
+            Vocês voltam a se conectar de verdade. <strong>Não só na cama</strong> — em tudo
+          </div>
+        </li>
+        <li class="imagine-item fade-in">
+          <div class="imagine-check">✓</div>
+          <div class="imagine-text">
+            Você para de ter medo de <strong>perder ele</strong> porque finalmente se sentiu segura de novo
+          </div>
+        </li>
+        <li class="imagine-item fade-in">
+          <div class="imagine-check">✓</div>
+          <div class="imagine-text">
+            Suas amigas perguntam <strong>qual é o segredo</strong> — porque você tá radiante
+          </div>
+        </li>
+      </ul>
+
+      <div class="imagine-cta-box fade-in">
+        <h3>Tudo isso por R$ 19,90.</h3>
+        <p>O preço de um lanche. A diferença entre salvar ou perder tudo.</p>
+        <a href="#comprar" class="cta-primary">
+          Sim, eu quero isso pra mim
+          <span class="cta-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== SOLUTION ========== -->
+<section class="solution-section" id="comprar">
+  <div class="solution-hero">
+    <div class="solution-image fade-in">
+      <div class="solution-mockup">
+        <div class="solution-mockup-text">
+          <div class="icon">✦</div>
+          <h4>Chá da Deusa</h4>
+        </div>
+      </div>
+      <div class="solution-badge">ACESSO IMEDIATO</div>
+    </div>
+
+    <div class="solution-content fade-in">
+      <h2>
+        O Método <span class="highlight">Chá da Deusa</span>
+      </h2>
+      <p class="solution-tagline">
+        A fórmula que já salvou 12.847 casamentos
+      </p>
+      <p class="solution-description">
+        Não é um chá comum. É um <strong>método completo</strong> que ensina você a preparar a fórmula exata de ervas que vai reequilibrar seu corpo, despertar sua libido e fazer você voltar a se sentir MULHER. 
+        <strong>Em 7 dias você sente. Em 21 dias ele implora pra saber o que você fez.</strong>
+      </p>
+
+      <div class="features-grid">
+        <div class="feature-item">
+          <div class="feature-icon">✓</div>
+          <div class="feature-text">Fórmula 100% natural</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">✓</div>
+          <div class="feature-text">Resultados em 7 dias</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">✓</div>
+          <div class="feature-text">Acesso vitalício</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-icon">✓</div>
+          <div class="feature-text">Atualizações incluídas</div>
+        </div>
+      </div>
+
+      <div class="price-box">
+        <span class="price-strikethrough">De R$ 197,00</span>
+        <div class="price-current">
+          R$ 19,90
+        </div>
+        <p class="price-note">
+          Acesso completo + Bônus exclusivos + Garantia de 30 dias
+        </p>
+      </div>
+
+      <a href="#" class="cta-primary">
+        Quero acesso imediato
+        <span class="cta-arrow">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TESTIMONIALS ========== -->
+<section class="testimonials">
+  <div class="container">
+    <div class="section-eyebrow fade-in">Histórias reais</div>
+    <h2 class="section-title fade-in" style="color: var(--text-light);">
+      Mulheres que tomaram a <span class="highlight" style="color: var(--gold);">decisão certa</span>
+    </h2>
+
+    <div class="testimonial-grid">
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">
+          "Meu casamento de 14 anos estava ACABANDO. Eu fingia que tava tudo bem mas ele já tinha mencionado separação duas vezes. Comprei no desespero mesmo. <strong>Em 9 dias ele me levou pra jantar fora e disse que tava se sentindo valorizado de novo.</strong> Hoje a gente voltou a ser aquele casal apaixonado. Valeu cada centavo."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">CM</div>
+          <div class="testimonial-info">
+            <div class="testimonial-name">Carla M.</div>
+            <div class="testimonial-location">36 anos • Porto Alegre</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">
+          "Eu descobri mensagens dele com outra. Confrontei. Ele negou mas eu SABIA. Foi quando achei o Chá da Deusa. Pensei: <strong>ou eu faço alguma coisa ou eu perco ele.</strong> Depois de 2 semanas ele apagou o número dela na minha frente e disse que nunca mais ia acontecer. A gente se reconectou. Funcionou."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">RF</div>
+          <div class="testimonial-info">
+            <div class="testimonial-name">Renata F.</div>
+            <div class="testimonial-location">42 anos • Curitiba</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">
+          "Gente, <strong>eu achei que tinha perdido a capacidade de sentir tesão.</strong> Sério. Achei que era coisa da idade (tenho 38). Depois do Chá da Deusa eu me senti com 25 de novo. Meu marido tá em choque até hoje. Ele fala que eu virei outra pessoa. Melhor investimento que já fiz na vida."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">JS</div>
+          <div class="testimonial-info">
+            <div class="testimonial-name">Juliana S.</div>
+            <div class="testimonial-location">38 anos • São Paulo</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">
+          "Comprei porque minha amiga insistiu. Eu tava cética demais. Mas minha filha... <strong>que diferença!</strong> Em menos de 10 dias eu voltei a me sentir desejada, confiante, VIVA. Meu relacionamento mudou completamente. E o melhor: ele não sabe que eu fiz nada. Ele só sabe que tá feliz."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">PM</div>
+          <div class="testimonial-info">
+            <div class="testimonial-name">Patrícia M.</div>
+            <div class="testimonial-location">44 anos • Florianópolis</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">
+          "A gente vivia como colega de quarto. Sem conexão nenhuma. <strong>Eu tava cansada de fingir que não me importava.</strong> O Chá da Deusa me deu minha vida de volta. Hoje eu acordo querendo estar perto dele. E ele percebe. A diferença é absurda."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AB</div>
+          <div class="testimonial-info">
+            <div class="testimonial-name">Ana B.</div>
+            <div class="testimonial-location">40 anos • Brasília</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card fade-in">
+        <div class="testimonial-stars">★★★★★</div>
+        <p class="testimonial-text">
+          "R$ 19,90 salvou meu casamento. Parece loucura falar isso mas é verdade. <strong>Eu ia desistir.</strong> Ia aceitar que era assim mesmo. Que o amor acabou. Mas não acabou. Só precisava de um empurrãozinho. E o Chá da Deusa foi esse empurrão."
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">LT</div>
+          <div class="testimonial-info">
+            <div class="testimonial-name">Luciana T.</div>
+            <div class="testimonial-location">35 anos • Belo Horizonte</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== INGREDIENTS ========== -->
+<section class="ingredients-section">
+  <div class="container">
+    <div class="section-eyebrow fade-in">A ciência por trás</div>
+    <h2 class="section-title fade-in">
+      Os 3 ingredientes que <span class="highlight">mudaram tudo</span>
+    </h2>
+    <p class="section-subtitle fade-in">
+      Cada erva foi escolhida estrategicamente pra trabalhar onde seu corpo mais precisa. Não é sorte. É resultado comprovado.
+    </p>
+  </div>
+
+  <div class="ingredients-grid">
+    <div class="ingredient-card fade-in">
+      <div class="ingredient-number">1</div>
+      <h3>Damiana</h3>
+      <p>
+        A "erva do amor". Usada há séculos por mulheres que queriam <strong>despertar o desejo adormecido.</strong> 
+        Age diretamente na química cerebral que controla sua libido.
+      </p>
+    </div>
+
+    <div class="ingredient-card fade-in">
+      <div class="ingredient-number">2</div>
+      <h3>Catuaba</h3>
+      <p>
+        O segredo das brasileiras. <strong>Aumenta a sensibilidade e disposição</strong> de forma natural. 
+        É o que faz você voltar a sentir aquela "vontade" que sumiu.
+      </p>
+    </div>
+
+    <div class="ingredient-card fade-in">
+      <div class="ingredient-number">3</div>
+      <h3>Gengibre</h3>
+      <p>
+        Melhora a circulação e aquece o corpo. O resultado? <strong>Mais energia, mais sensibilidade, mais você sendo quem sempre foi.</strong>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GUARANTEE ========== -->
+<section class="guarantee-section">
+  <div class="guarantee-box fade-in">
+    <div class="guarantee-content">
+      <div class="guarantee-icon">🛡️</div>
+      <h2>Garantia Incondicional de 30 Dias</h2>
+      <p>
+        Você tem <strong>30 dias completos</strong> pra testar o Chá da Deusa. Se por QUALQUER motivo você não gostar, não sentir diferença, ou simplesmente mudar de ideia — <strong>devolvemos 100% do seu dinheiro.</strong>
+      </p>
+      <p>
+        Sem perguntas. Sem burocracia. Sem enrolação.
+      </p>
+      <p>
+        <strong>O risco é TODO nosso. Você só tem a ganhar.</strong>
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== URGENCY ========== -->
+<section class="urgency-section">
+  <div class="urgency-content">
+    <div class="urgency-badge">⚠️ ATENÇÃO</div>
+    <h2>Essa Promoção Acaba em Breve</h2>
+    <p>
+      Nós só conseguimos manter o preço de R$ 19,90 enquanto durar o estoque promocional. 
+      Quando acabar, <strong>volta pro preço normal de R$ 197,00.</strong> E não tem previsão de quando voltamos a fazer essa promoção.
+    </p>
+
+    <div class="urgency-stats">
+      <div class="urgency-stat">
+        <span class="urgency-stat-number">73</span>
+        <span class="urgency-stat-label">Vagas restantes nesse preço</span>
+      </div>
+      <div class="urgency-stat">
+        <span class="urgency-stat-number">2.891</span>
+        <span class="urgency-stat-label">Pessoas na lista de espera</span>
+      </div>
+    </div>
+
+    <a href="#comprar" class="cta-primary">
+      Quero garantir minha vaga agora
+      <span class="cta-arrow">→</span>
+    </a>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section class="faq-section">
+  <div class="container">
+    <div class="section-eyebrow fade-in">Dúvidas finais</div>
+    <h2 class="section-title fade-in">
+      Perguntas que podem estar te <span class="highlight">impedindo de agir</span>
+    </h2>
+  </div>
+
+  <div class="faq-container">
+    <div class="faq-item fade-in">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Como funciona o acesso? Vou receber algo em casa?
+        <div class="faq-icon">+</div>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Não, você <strong>não recebe nada físico em casa.</strong> Assim que o pagamento for confirmado, você recebe um email com login e senha pra acessar toda a área de membros. Lá dentro tem tudo: a fórmula completa do chá, onde comprar os ingredientes, como preparar, e todos os bônus. <strong>Tudo 100% online, acesso imediato.</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item fade-in">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Isso REALMENTE funciona ou é só promessa?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Funciona. E você vai saber em menos de 7 dias. <strong>Não é placebo, não é sorte.</strong> São 12.847 mulheres que resolveram o problema que você ainda tá adiando. A diferença entre elas e você é que elas AGIRAM. E você tem 30 dias de garantia — então o risco é zero.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item fade-in">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Por que tão barato? Qual a pegadinha?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Nenhuma pegadinha. R$ 19,90 é preço promocional pra <strong>gerar volume e depoimentos</strong> rapidamente. O valor normal é R$ 197. Mas queremos que TODA mulher tenha acesso — por isso a promoção. Quando o estoque acabar, volta pro preço cheio. Sem aviso.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item fade-in">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        E se não funcionar comigo especificamente?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Você tem 30 dias pra decidir. Se não gostar, se não sentir diferença, se não funcionar — <strong>devolve e pega seu dinheiro de volta. TODO.</strong> Sem perguntas, sem enrolação. O único jeito de você perder é não tentando.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item fade-in">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Meu parceiro vai descobrir que eu tô fazendo algo?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Só se você contar. O acesso é 100% discreto. Ele não vai receber nada, não vai ver nada na fatura do cartão que indique o que é. <strong>Ele só vai perceber a diferença em você.</strong> E vai adorar. Sem perguntas.
+        </div>
+      </div>
+    </div>
+
+    <div class="faq-item fade-in">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        Posso parcelar?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">
+          Por ser um valor tão baixo (R$ 19,90), <strong>não oferecemos parcelamento nessa promoção.</strong> Mas pensa bem: é menos que um lanche, uma unha, um Uber. E pode salvar seu casamento. Vale muito mais a pena pagar à vista.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FINAL CTA ========== -->
+<section class="final-cta">
+  <div class="final-cta-content">
+    <h2 class="fade-in">
+      Você tem duas escolhas agora.
+      <span class="highlight">Só uma vai salvar seu relacionamento.</span>
+    </h2>
+    <p class="fade-in">
+      <strong>ESCOLHA 1:</strong> Fechar essa página e continuar fingindo que tá tudo bem. Continuar rejeitando ele. Continuar se sentindo culpada. Continuar com medo de perder o homem que você ama. E um dia acordar e ele não estar mais lá.
+    </p>
+    <p class="fade-in">
+      <strong>ESCOLHA 2:</strong> Investir R$ 19,90 hoje. Ter acesso imediato ao método completo. Começar hoje mesmo. Ver a diferença em 7 dias. Sentir ele te desejando de novo em 21 dias. E salvar o que vocês construíram juntos.
+    </p>
+    <p class="fade-in">
+      A escolha é sua. Mas ela precisa ser <strong>AGORA.</strong>
+    </p>
+
+    <div class="final-cta-buttons fade-in">
+      <a href="#" class="cta-primary">
+        Eu escolho salvar meu relacionamento
+        <span class="cta-arrow">→</span>
+      </a>
+      <div class="guarantee-mini">
+        🛡️ Garantia de 30 dias • 100% do seu dinheiro de volta
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-logo">Chá da Deusa</div>
+  <p>
+    Este é um produto digital. Você receberá acesso imediato após a compra.<br>
+    Este produto não substitui orientação médica profissional.<br><br>
+    <a href="#">Termos de Uso</a> • <a href="#">Política de Privacidade</a><br><br>
+    © 2025 Chá da Deusa. Todos os direitos reservados.
+  </p>
+</footer>
+
+<!-- ========== FLOATING CTA BAR ========== -->
+<div class="floating-cta-bar">
+  <a href="#" class="cta-primary">
+    Salvar meu relacionamento por R$ 19,90
+    <span class="cta-arrow">→</span>
+  </a>
+</div>
+
+<script>
+  // FAQ Toggle
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const wasActive = item.classList.contains('active');
+    
+    document.querySelectorAll('.faq-item').forEach(i => {
+      i.classList.remove('active');
+    });
+    
+    if (!wasActive) {
+      item.classList.add('active');
+    }
+  }
+
+  // Scroll Animations
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, observerOptions);
+
+  document.querySelectorAll('.fade-in').forEach(el => {
+    observer.observe(el);
+  });
+
+  // Floating CTA Bar
+  const floatingBar = document.querySelector('.floating-cta-bar');
+  const heroSection = document.querySelector('.hero');
+
+  const barObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        floatingBar.style.transform = 'translateY(100%)';
+      } else {
+        floatingBar.style.transform = 'translateY(0)';
+      }
+    });
+  });
+
+  barObserver.observe(heroSection);
+
+  // Smooth Scroll
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        target.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start'
+        });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
